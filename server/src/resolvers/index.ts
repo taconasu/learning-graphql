@@ -1,6 +1,8 @@
+import type { Book } from "../generated/graphql";
+
 export const resolvers = {
   Query: {
-    books: () => [
+    books: (): Book[] => [
       {
         title: "すごい本",
         author: "ほげ太郎",
