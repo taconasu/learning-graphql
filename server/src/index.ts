@@ -1,30 +1,11 @@
+import { readFileSync } from "fs";
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
+import { resolvers } from "./resolvers/index.js";
 
-const typeDefs = `
-  type Book {
-    title: String
-    author: String
-  }
-
-  type Query {
-    books: [Book]
-  }
-`;
-const resolvers = {
-  Query: {
-    books: () => [
-      {
-        title: "すごい本",
-        author: "ほげ太郎",
-      },
-      {
-        title: "めっちゃすごい本",
-        author: "ふが太郎",
-      },
-    ],
-  },
-};
+const typeDefs = readFileSync("./src/types/schema.graphql", {
+  encoding: "utf-8",
+});
 
 const server = new ApolloServer({
   typeDefs,
